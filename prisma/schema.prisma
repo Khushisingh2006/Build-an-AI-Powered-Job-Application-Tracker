@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+  jobs      Job[]
+  resume    Resume?
+}
+
+model Job {
+  id          String   @id @default(uuid())
+  company     String
+  role        String
+  status      String   @default("Applied")
+  jdText      String?
+  matchScore  Float?
+  skillGaps   String[]
+  appliedDate DateTime @default(now())
+  followUpDate DateTime?
+  notes       String?
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Resume {
+  id        String   @id @default(uuid())
+  text      String
+  skills    String[]
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+  updatedAt DateTime @updatedAt
+}

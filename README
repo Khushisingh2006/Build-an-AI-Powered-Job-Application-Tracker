@@ -1,0 +1,23 @@
+A full-stack web app that uses an LLM to auto-parse job descriptions, match them to your resume, and track application status — solving a real problem that every student and recruiter feels.
+It demonstrates AI integration with actual engineering. Using embeddings for resume-JD matching isn't a gimmick — it shows you understand how LLMs work beyond just calling an API.
+
+Tech stack to use:-
+Frontend
+React + Tailwind CSS + Chart.js
+Backend
+Node.js / FastAPI (Python)
+AI layer
+OpenAI API or free HuggingFace models
+Database
+PostgreSQL + Prisma ORM
+Deploy
+Vercel (frontend) + Railway (backend)
+
+how to run:-
+backend-
+cd job-tracker
+cd backend
+npm run dev
+frontend-
+cd frontend
+npm run dev
